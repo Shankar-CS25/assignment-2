@@ -3,18 +3,15 @@
 #include <windows.h>
 #include <stdlib.h>
 #include <time.h>
-
 int main() {
     srand(time(0));
-
-    int x = 1;                 // Player position (0,1,2)
-    int step = 0;              // Obstacle vertical movement
+    int x = 1;                 
+    int step = 0;              
     int obstaclePos = rand() % 3;
-    int delayTime = 100;       // Starting speed
-    int speedIncrement = 2;    // Speed up by reducing delay
-    int shield = 1;            // Player starts with a shield
-    int score = 0;             // Scoreboard
-
+    int delayTime = 100;       
+    int speedIncrement = 2;    
+    int shield = 1;            
+    int score = 0;             
     printf("==== DODGE THE OBSTACLE ====\n");
     printf("Avoid the falling obstacles (O) with your player (^)\n");
     printf("Use LEFT and RIGHT arrow keys to move.\n");
@@ -32,14 +29,14 @@ int main() {
         if (_kbhit()) {
             char ch = getch();
 
-            if (ch == 75 && x > 0)        // LEFT arrow
+            if (ch == 75 && x > 0)       
                 x--;
 
-            if (ch == 77 && x < 2)        // RIGHT arrow
+            if (ch == 77 && x < 2)        
                 x++;
         }
 
-        // ---- DRAW ----
+        
         system("cls");
         printf("|--- --- ---|\n");
 
@@ -58,7 +55,7 @@ int main() {
             }
         }
 
-        // ---- PLAYER ----
+        
         if (x == 0)
             printf("| ^         |\n");
         else if (x == 1)
@@ -66,10 +63,10 @@ int main() {
         else
             printf("|        ^  |\n");
 
-        // ---- UI ----
+
         printf("\nScore: %d  |  Shield: %s\n", score, shield ? "ACTIVE" : "NONE");
 
-        // ---- COLLISION ----
+        
         if (step == 10 && x == obstaclePos) {
 
             if (shield) {
@@ -85,29 +82,21 @@ int main() {
                 break;
             }
 
-            // Reset obstacle
+            
             step = 0;
             obstaclePos = rand() % 3;
         }
 
         Sleep(delayTime);
-
-        // ---- MOVE OBSTACLE ----
         step++;
-
-        // ---- OBSTACLE REACHES BOTTOM ----
         if (step > 10) {
             step = 0;
-
-            // Increase score for successful dodge
             score += 5;
 
             obstaclePos = rand() % 3;
 
             if (delayTime > 40)
                 delayTime -= speedIncrement;
-
-            // Random chance to recharge shield
             if (!shield && rand() % 12 == 0)
                 shield = 1;
         }
@@ -115,3 +104,4 @@ int main() {
 
     return 0;
 }
+
